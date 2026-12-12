@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asana Practice Hub // ज्ञान TARA</title>
+  <meta name="description" content="Surya Namaskar flow, standing postures, spinal care, and balance asanas with alignment cues." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            ink: '#0F2429',
+            tech: { DEFAULT: '#0D5C63', light: '#E3F2F3' },
+            art: { DEFAULT: '#B81D65', light: '#FCE7F1' },
+            sadhana: {
+              DEFAULT: '#1E6B3B',
+              light: '#E5F4EB',
+              dark: '#113F22'
+            },
+            gold: { DEFAULT: '#E59F28', light: '#FFF5DB' }
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            display: ['Syne', 'Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hindi: ['Noto Sans Devanagari', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --ink: #0F2429;
+      --sadhana: #1E6B3B;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 10% 80%, rgba(30, 107, 59, 0.05) 0%, transparent 40%),
+        linear-gradient(to right, rgba(15, 36, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 36, 41, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+    }
+
+    .logo-multiply { mix-blend-mode: multiply; }
+
+    /* Cursor-Following Luminous Soul Companion */
+    #yoga-main-area {
+      position: relative;
+      overflow: hidden;
+    }
+    #cursor-soul {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 30;
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+    @keyframes soulFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 10px rgba(30,107,59,0.5)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 22px rgba(229,159,40,0.8)); }
+    }
+    .soul-body { animation: soulFloat 3s ease-in-out infinite; }
+    .soul-aura { animation: auraPulse 2.5s ease-in-out infinite; }
+
+    .bento-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(30, 107, 59, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: #1E6B3B;
+      box-shadow: 0 20px 35px -12px rgba(30, 107, 59, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sadhana selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4">
+    <nav class="max-w-6xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-canvas/85 backdrop-blur-xl border border-ink/12 shadow-lg flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="Gemini_Generated_Image_4xcnuq4xcnuq4xcn.png" alt="ज्ञान TARA" class="w-8 h-8 object-contain logo-multiply group-hover:rotate-12 transition-transform" />
+        <span class="font-hindi font-extrabold text-lg text-art">ज्ञान</span>
+        <span class="font-display font-extrabold text-base text-ink">TARA</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 font-mono text-xs font-bold">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-ink hover:text-white transition">HOME</a>
+        <a href="gate-cse.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-tech hover:text-white transition">TECH</a>
+        <a href="drawing-exams.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-art hover:text-white transition">ART</a>
+        <a href="asana.html" class="px-3.5 py-1.5 rounded-full bg-sadhana text-white">01. ASANAS</a>
+        <a href="pranayam-yog.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-sadhana hover:text-white transition">02. PRANAYAM</a>
+      </div>
+
+      <a href="media-community.html" class="px-4 py-2 rounded-full bg-sadhana text-white font-mono text-xs font-bold shadow-sm">
+        COMMUNITY
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="yoga-main-area" class="pt-32 pb-24 relative">
+
+    <!-- CURSOR-FOLLOWING LUMINOUS SOUL -->
+    <div id="cursor-soul" style="left: 85%; top: 12%;">
+      <div class="soul-body relative w-full h-full flex flex-col items-center justify-center">
+        <div class="mb-1 px-2.5 py-0.5 rounded-full bg-ink/90 text-emerald-300 font-mono text-[9px] font-bold shadow-md border border-emerald-500/30">
+          SADHANA // ACTIVE
+        </div>
+        <svg viewBox="0 0 120 120" class="w-28 h-28 soul-aura" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="soulGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#6EE7B7"/><stop offset="70%" stop-color="#1E6B3B"/><stop offset="100%" stop-color="#0F2429" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="lotusPetal" x1="60" y1="35" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A7F3D0"/><stop offset="50%" stop-color="#34D399"/><stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="42" fill="url(#soulGlow)" opacity="0.85"/>
+          <path d="M60 30C60 30 45 45 45 60C45 68 52 75 60 75C68 75 75 68 75 60C75 45 60 30 60 30Z" fill="url(#lotusPetal)" stroke="#FDE047" stroke-width="1.5"/>
+          <path d="M30 50C30 50 42 42 55 52C61 57 63 65 60 72C56 79 45 80 40 72C35 64 30 50 30 50Z" fill="url(#lotusPetal)" opacity="0.8" stroke="#FDE047" stroke-width="1"/>
+          <path d="M90 50C90 50 78 42 65 52C59 57 57 65 60 72C64 79 75 80 80 72C85 64 90 50 90 50Z" fill="url(#lotusPetal)" opacity="0.8" stroke="#FDE047" stroke-width="1"/>
+          <circle cx="60" cy="60" r="7" fill="#FDE047"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Page Header -->
+      <div class="max-w-3xl mb-12">
+        <span class="px-3 py-1 rounded-full bg-sadhana-light text-sadhana font-mono text-xs font-bold uppercase">
+          SADHANA PILLAR 01 // ASANA PRACTICE HUB
+        </span>
+        <h1 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl text-ink tracking-tight">
+          Asana Practice &amp; Body Alignment
+        </h1>
+        <p class="mt-3 text-base sm:text-lg text-ink/75 leading-relaxed">
+          Structured physical postures for joint mobility, spinal health, muscular strength, and nervous system calm, rooted in traditional hatha yoga.
+        </p>
+      </div>
+
+      <!-- Asana Modules Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div class="bento-card p-6 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana">FLOW 01</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-ink">Surya Namaskar (Sun Salutation)</h3>
+            <p class="mt-2 text-xs sm:text-sm text-ink/75 leading-relaxed">12-step dynamic Vinyasa sequence uniting breath with movement to warm up all major muscle groups and lubricate the spine.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Breath synchronization (Inhale/Exhale)</li>
+              <li>• Spinal extension &amp; flexion balance</li>
+              <li>• Cardiovascular &amp; muscular endurance</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-sadhana">
+            <span>Daily Practice</span>
+            <span>✓ Essential</span>
+          </div>
+        </div>
+
+        <div class="bento-card p-6 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana">POSTURES 02</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-ink">Standing &amp; Grounding Asanas</h3>
+            <p class="mt-2 text-xs sm:text-sm text-ink/75 leading-relaxed">Tadasana, Trikonasana, Virabhadrasana (Warrior series) for lower body stability, core engagement, and posture correction.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Arch stabilization &amp; knee tracking</li>
+              <li>• Pelvic neutral alignment</li>
+              <li>• Shoulder blade retraction</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-sadhana">
+            <span>Strength &amp; Focus</span>
+            <span>✓ Ready</span>
+          </div>
+        </div>
+
+        <div class="bento-card p-6 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana">POSTURES 03</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-ink">Spine Care &amp; Backbends</h3>
+            <p class="mt-2 text-xs sm:text-sm text-ink/75 leading-relaxed">Bhujangasana (Cobra), Shalabhasana (Locust), and Dhanurasana to relieve desk posture fatigue and strengthen back extensors.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Cervical &amp; thoracic decompression</li>
+              <li>• Glute &amp; hamstring activation</li>
+              <li>• Counteractive slouch relief</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-sadhana">
+            <span>Posture Remedy</span>
+            <span>✓ Ready</span>
+          </div>
+        </div>
+
+        <div class="bento-card p-6 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana">POSTURES 04</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-ink">Balance &amp; Focus Asanas</h3>
+            <p class="mt-2 text-xs sm:text-sm text-ink/75 leading-relaxed">Vrikshasana (Tree Pose) and Natarajasana to train cerebellar coordination, proprioception, and steady mental concentration.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Drishti (gaze point) stability</li>
+              <li>• Micro-adjustments in ankle stability</li>
+              <li>• Nervous system calming</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-sadhana">
+            <span>Mind-Body Balance</span>
+            <span>✓ Ready</span>
+          </div>
+        </div>
+
+        <div class="bento-card p-6 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana">POSTURES 05</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-ink">Seated Forward Folds &amp; Twists</h3>
+            <p class="mt-2 text-xs sm:text-sm text-ink/75 leading-relaxed">Paschimottanasana and Ardha Matsyendrasana to stretch hamstrings, massage abdominal organs, and enhance spinal rotation.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Hamstring &amp; calf lengthening</li>
+              <li>• Digestive organ stimulation</li>
+              <li>• Deep diaphragmatic breathing</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-sadhana">
+            <span>Mobility &amp; Detox</span>
+            <span>✓ Ready</span>
+          </div>
+        </div>
+
+        <div class="bento-card p-6 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana">REST &amp; RECOVERY</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-ink">Savasana (Corpse Pose)</h3>
+            <p class="mt-2 text-xs sm:text-sm text-ink/75 leading-relaxed">Complete physical relaxation and integration of practice benefits, dropping heart rate and restoring nervous system equilibrium.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Progressive muscle relaxation</li>
+              <li>• Parasympathetic nervous system shift</li>
+              <li>• Mental stillness &amp; awareness</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-sadhana">
+            <span>Integration</span>
+            <span>✓ Essential</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-canvas py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+      <p>© 2026 ज्ञान TARA // SADHANA ASANA DIVISION</p>
+      <a href="index.html" class="text-emerald-300 hover:underline">← Back to Home Hub</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const section = document.getElementById('yoga-main-area');
+    const soul = document.getElementById('cursor-soul');
+    let tx = window.innerWidth * 0.85, ty = 120, cx = tx, cy = ty;
+
+    section.addEventListener('mousemove', (e) => {
+      const rect = section.getBoundingClientRect();
+      tx = e.clientX - rect.left;
+      ty = e.clientY - rect.top;
+    });
+
+    function loop() {
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
+      soul.style.left = `${cx}px`;
+      soul.style.top = `${cy}px`;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

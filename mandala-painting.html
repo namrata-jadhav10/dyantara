@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandala &amp; Painting Studio // ज्ञान TARA</title>
+  <meta name="description" content="Mandala grid geometry, watercolor and acrylic painting techniques, and sacred art showcases." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            ink: '#0F2429',
+            tech: { DEFAULT: '#0D5C63', light: '#E3F2F3' },
+            art: {
+              DEFAULT: '#B81D65',
+              light: '#FCE7F1',
+              dark: '#7A1242'
+            },
+            sadhana: { DEFAULT: '#1E6B3B', light: '#E5F4EB' },
+            gold: { DEFAULT: '#E59F28', light: '#FFF5DB' }
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            display: ['Syne', 'Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hindi: ['Noto Sans Devanagari', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --ink: #0F2429;
+      --art: #B81D65;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 90% 80%, rgba(184, 29, 101, 0.05) 0%, transparent 40%),
+        linear-gradient(to right, rgba(15, 36, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 36, 41, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+    }
+
+    .logo-multiply { mix-blend-mode: multiply; }
+
+    /* Cursor-Following Dancing Paintbrush */
+    #mandala-main-area {
+      position: relative;
+      overflow: hidden;
+    }
+    #cursor-paintbrush {
+      position: absolute;
+      width: 130px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 30;
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+    @keyframes brushSway {
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(12deg); }
+    }
+    @keyframes bristleGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(184,29,101,0.4)); }
+      50% { filter: drop-shadow(0 0 14px rgba(229,159,40,0.8)); }
+    }
+    .brush-body { animation: brushSway 1.8s ease-in-out infinite; transform-origin: 65px 25px; }
+    .brush-tip { animation: bristleGlow 1.5s ease-in-out infinite; }
+
+    .bento-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(184, 29, 101, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: #B81D65;
+      box-shadow: 0 20px 35px -12px rgba(184, 29, 101, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-art selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4">
+    <nav class="max-w-6xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-canvas/85 backdrop-blur-xl border border-ink/12 shadow-lg flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="Gemini_Generated_Image_4xcnuq4xcnuq4xcn.png" alt="ज्ञान TARA" class="w-8 h-8 object-contain logo-multiply group-hover:rotate-12 transition-transform" />
+        <span class="font-hindi font-extrabold text-lg text-art">ज्ञान</span>
+        <span class="font-display font-extrabold text-base text-ink">TARA</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 font-mono text-xs font-bold">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-ink hover:text-white transition">HOME</a>
+        <a href="drawing-exams.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-art hover:text-white transition">DRAWING EXAMS</a>
+        <a href="mandala-painting.html" class="px-3.5 py-1.5 rounded-full bg-art text-white">MANDALA &amp; PAINT</a>
+        <a href="clay-folk-art.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-art hover:text-white transition">CLAY &amp; FOLK ART</a>
+        <a href="asana.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-sadhana hover:text-white transition">YOGA</a>
+      </div>
+
+      <a href="media-community.html" class="px-4 py-2 rounded-full bg-art text-white font-mono text-xs font-bold shadow-sm">
+        COMMUNITY
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="mandala-main-area" class="pt-32 pb-24 relative">
+
+    <!-- CURSOR-FOLLOWING DANCING PAINTBRUSH -->
+    <div id="cursor-paintbrush" style="left: 85%; top: 12%;">
+      <div class="brush-body relative w-full h-full flex flex-col items-center justify-center">
+        <div class="mb-1 px-2.5 py-0.5 rounded-full bg-ink/90 text-pink-300 font-mono text-[9px] font-bold shadow-md border border-pink-500/30">
+          MANDALA // ACTIVE
+        </div>
+        <svg viewBox="0 0 120 130" class="w-28 h-28 drop-shadow-[0_12px_18px_rgba(184,29,101,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="woodHandle" x1="60" y1="35" x2="60" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D97706"/><stop offset="50%" stop-color="#B45309"/><stop offset="100%" stop-color="#78350F"/>
+            </linearGradient>
+            <linearGradient id="ferrule" x1="55" y1="22" x2="65" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F3F4F6"/><stop offset="50%" stop-color="#9CA3AF"/><stop offset="100%" stop-color="#4B5563"/>
+            </linearGradient>
+            <linearGradient id="goldTip" x1="55" y1="5" x2="65" y2="25" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE047"/><stop offset="50%" stop-color="#E59F28"/><stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+          </defs>
+          <path d="M54 5L66 5C68 12 67 22 65 25H55C53 22 52 12 54 5Z" fill="url(#goldTip)" class="brush-tip"/>
+          <rect x="53" y="25" width="14" height="14" rx="1.5" fill="url(#ferrule)" stroke="#1F2937" stroke-width="1"/>
+          <path d="M55 39C55 39 58 105 57 115C57 121 63 121 63 115C62 105 65 39 65 39H55Z" fill="url(#woodHandle)" stroke="#1F2937" stroke-width="1.2"/>
+          <circle cx="60" cy="120" r="2.5" fill="#1F2937"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Page Header -->
+      <div class="max-w-3xl mb-12">
+        <span class="px-3 py-1 rounded-full bg-art-light text-art font-mono text-xs font-bold uppercase">
+          ART PILLAR 02 // MANDALA &amp; PAINTING STUDIO
+        </span>
+        <h1 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl text-ink tracking-tight">
+          Mandala Grids &amp; Painting Techniques
+        </h1>
+        <p class="mt-3 text-base sm:text-lg text-ink/75 leading-relaxed">
+          Explore meditative sacred geometry, compass division grids, fine-liner pen dotting, and expressive acrylic and watercolor painting workflows.
+        </p>
+      </div>
+
+      <!-- Modules Grid -->
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-art uppercase">// SACRED GEOMETRY</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">Compass &amp; Protractor Grids</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Master circular divisions (12, 16, and 24 sectors), concentric radius guidelines, and foundational symmetry for balanced mandalas.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Center Point &amp; Radius Calibration</li>
+              <li>• 15-Degree Protractor Subdivision</li>
+              <li>• Erasable Pencil Grid Techniques</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-bold text-art">Foundation Module</div>
+        </div>
+
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-art uppercase">// PEN &amp; INK WORKFLOW</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">Fine-Liner &amp; Dotwork Art</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Precision line weights (0.05mm to 0.8mm), stippling shadows, petal layering, and intricate repeating organic motifs.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Micro-Petal &amp; Leaf Patterns</li>
+              <li>• Stippling &amp; Gradient Dot Shading</li>
+              <li>• Contrast &amp; Negative Space Balance</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-bold text-art">Precision Module</div>
+        </div>
+
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-art uppercase">// COLOR &amp; MEDIUMS</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">Acrylic &amp; Watercolor Flows</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Wet-on-wet watercolor washes for cosmic backgrounds, metallic gold ink highlights, and opaque acrylic canvas layering.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Galaxy &amp; Nebula Watercolor Washes</li>
+              <li>• Metallic Gold Accent Detailing</li>
+              <li>• Canvas &amp; Handmade Paper Prep</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-bold text-art">Color Studio</div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-canvas py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+      <p>© 2026 ज्ञान TARA // MANDALA &amp; PAINTING STUDIO</p>
+      <a href="index.html" class="text-pink-300 hover:underline">← Back to Home Hub</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const section = document.getElementById('mandala-main-area');
+    const brush = document.getElementById('cursor-paintbrush');
+    let tx = window.innerWidth * 0.85, ty = 120, cx = tx, cy = ty;
+
+    section.addEventListener('mousemove', (e) => {
+      const rect = section.getBoundingClientRect();
+      tx = e.clientX - rect.left;
+      ty = e.clientY - rect.top;
+    });
+
+    function loop() {
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
+      brush.style.left = `${cx}px`;
+      brush.style.top = `${cy}px`;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

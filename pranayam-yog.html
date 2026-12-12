@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranayam &amp; Dhyana Hub // ज्ञान TARA</title>
+  <meta name="description" content="Pranayama breathing techniques, interactive breath timer, and dhyana meditation wisdom." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            ink: '#0F2429',
+            tech: { DEFAULT: '#0D5C63', light: '#E3F2F3' },
+            art: { DEFAULT: '#B81D65', light: '#FCE7F1' },
+            sadhana: {
+              DEFAULT: '#1E6B3B',
+              light: '#E5F4EB',
+              dark: '#113F22'
+            },
+            gold: { DEFAULT: '#E59F28', light: '#FFF5DB' }
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            display: ['Syne', 'Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hindi: ['Noto Sans Devanagari', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --ink: #0F2429;
+      --sadhana: #1E6B3B;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(30, 107, 59, 0.05) 0%, transparent 40%),
+        linear-gradient(to right, rgba(15, 36, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 36, 41, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+    }
+
+    .logo-multiply { mix-blend-mode: multiply; }
+
+    /* Cursor-Following Luminous Soul Companion */
+    #pranayam-main-area {
+      position: relative;
+      overflow: hidden;
+    }
+    #cursor-soul {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 30;
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+    @keyframes soulFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 10px rgba(30,107,59,0.5)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 22px rgba(229,159,40,0.8)); }
+    }
+    .soul-body { animation: soulFloat 3s ease-in-out infinite; }
+    .soul-aura { animation: auraPulse 2.5s ease-in-out infinite; }
+
+    .bento-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(30, 107, 59, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: #1E6B3B;
+      box-shadow: 0 20px 35px -12px rgba(30, 107, 59, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sadhana selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4">
+    <nav class="max-w-6xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-canvas/85 backdrop-blur-xl border border-ink/12 shadow-lg flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="Gemini_Generated_Image_4xcnuq4xcnuq4xcn.png" alt="ज्ञान TARA" class="w-8 h-8 object-contain logo-multiply group-hover:rotate-12 transition-transform" />
+        <span class="font-hindi font-extrabold text-lg text-art">ज्ञान</span>
+        <span class="font-display font-extrabold text-base text-ink">TARA</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 font-mono text-xs font-bold">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-ink hover:text-white transition">HOME</a>
+        <a href="asana.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-sadhana hover:text-white transition">01. ASANAS</a>
+        <a href="pranayam-yog.html" class="px-3.5 py-1.5 rounded-full bg-sadhana text-white">02. PRANAYAM</a>
+        <a href="media-community.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-sadhana hover:text-white transition">COMMUNITY</a>
+      </div>
+
+      <a href="media-community.html" class="px-4 py-2 rounded-full bg-sadhana text-white font-mono text-xs font-bold shadow-sm">
+        COMMUNITY
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="pranayam-main-area" class="pt-32 pb-24 relative">
+
+    <!-- CURSOR-FOLLOWING LUMINOUS SOUL -->
+    <div id="cursor-soul" style="left: 85%; top: 12%;">
+      <div class="soul-body relative w-full h-full flex flex-col items-center justify-center">
+        <div class="mb-1 px-2.5 py-0.5 rounded-full bg-ink/90 text-emerald-300 font-mono text-[9px] font-bold shadow-md border border-emerald-500/30">
+          PRANAYAM // ACTIVE
+        </div>
+        <svg viewBox="0 0 120 120" class="w-28 h-28 soul-aura" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="soulGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#6EE7B7"/><stop offset="70%" stop-color="#1E6B3B"/><stop offset="100%" stop-color="#0F2429" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="lotusPetal" x1="60" y1="35" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A7F3D0"/><stop offset="50%" stop-color="#34D399"/><stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="42" fill="url(#soulGlow)" opacity="0.85"/>
+          <path d="M60 30C60 30 45 45 45 60C45 68 52 75 60 75C68 75 75 68 75 60C75 45 60 30 60 30Z" fill="url(#lotusPetal)" stroke="#FDE047" stroke-width="1.5"/>
+          <path d="M30 50C30 50 42 42 55 52C61 57 63 65 60 72C56 79 45 80 40 72C35 64 30 50 30 50Z" fill="url(#lotusPetal)" opacity="0.8" stroke="#FDE047" stroke-width="1"/>
+          <path d="M90 50C90 50 78 42 65 52C59 57 57 65 60 72C64 79 75 80 80 72C85 64 90 50 90 50Z" fill="url(#lotusPetal)" opacity="0.8" stroke="#FDE047" stroke-width="1"/>
+          <circle cx="60" cy="60" r="7" fill="#FDE047"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Page Header -->
+      <div class="max-w-3xl mb-12">
+        <span class="px-3 py-1 rounded-full bg-sadhana-light text-sadhana font-mono text-xs font-bold uppercase">
+          SADHANA PILLAR 02 // PRANAYAM &amp; DHYANA
+        </span>
+        <h1 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl text-ink tracking-tight">
+          Pranayama Breathwork &amp; Dhyana
+        </h1>
+        <p class="mt-3 text-base sm:text-lg text-ink/75 leading-relaxed">
+          Harness vital life force energy (Prana) through controlled breath regulation, nervous system balancing, and meditative stillness.
+        </p>
+      </div>
+
+      <!-- Interactive Breath Timer Widget Bar -->
+      <div class="mb-16 p-8 sm:p-10 rounded-3xl bg-emerald-950 text-canvas relative overflow-hidden shadow-2xl border border-emerald-800/50">
+        <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-emerald-800/30 blur-3xl pointer-events-none"></div>
+        <div class="max-w-2xl relative z-10">
+          <span class="px-3 py-1 rounded-full bg-emerald-800 text-emerald-200 font-mono text-xs font-bold uppercase">
+            Interactive Breath Rhythm // 4-7-8 Technique
+          </span>
+          <h2 id="timer-status" class="mt-4 font-display font-extrabold text-3xl sm:text-4xl text-white tracking-wide">
+            Ready to Breathe
+          </h2>
+          <p id="timer-desc" class="mt-2 text-sm sm:text-base text-emerald-200/80 leading-relaxed">
+            Click start below to initiate a calming 4-second inhale, 7-second hold, and 8-second exhale cycle to soothe stress before studying or coding.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <button id="timer-toggle-btn" onclick="toggleBreathTimer()" class="px-6 py-3 rounded-full bg-emerald-400 text-emerald-950 font-mono text-sm font-extrabold shadow-lg hover:bg-white transition">
+              Start Breath Cycle
+            </button>
+            <div id="timer-display" class="font-mono text-2xl font-bold text-emerald-300">
+              04s
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pranayama Modules Grid -->
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana uppercase">// BALANCING BREATH</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">Anulom Vilom (Nadi Shodhana)</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Alternate nostril breathing to harmonize the left and right hemispheres of the brain, clear energy channels, and calm an overactive mind.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Equal ratio inhale and exhale</li>
+              <li>• Decreases cortisol and blood pressure</li>
+              <li>• Balances Ida and Pingala nadis</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-bold text-sadhana">Daily Nervous Reset</div>
+        </div>
+
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana uppercase">// ENERGIZING BREATH</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">Kapalabhati (Skull Shining)</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Active short exhalations and passive inhalations to cleanse respiratory passages, stimulate abdominal organs, and boost mental alertness.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Rapid abdominal contraction</li>
+              <li>• Internal fire (Agni) activation</li>
+              <li>• Clears mental fog before study sessions</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-bold text-sadhana">Morning Activation</div>
+        </div>
+
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana uppercase">// SOOTHING HUM</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">Bhramari (Bee Breath)</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Gentle humming sound during exhalation that produces nitric oxide, vibrates cranial bones, and instantly releases anxiety and tension.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink/80">
+              <li>• Vagus nerve stimulation</li>
+              <li>• Instant stress and migraine relief</li>
+              <li>• Prepares the mind for deep dhyana</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-bold text-sadhana">Deep Calm</div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-canvas py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+      <p>© 2026 ज्ञान TARA // PRANAYAM &amp; DHYANA DIVISION</p>
+      <a href="index.html" class="text-emerald-300 hover:underline">← Back to Home Hub</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    // Cursor Follower
+    const section = document.getElementById('pranayam-main-area');
+    const soul = document.getElementById('cursor-soul');
+    let tx = window.innerWidth * 0.85, ty = 120, cx = tx, cy = ty;
+
+    section.addEventListener('mousemove', (e) => {
+      const rect = section.getBoundingClientRect();
+      tx = e.clientX - rect.left;
+      ty = e.clientY - rect.top;
+    });
+
+    function loop() {
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
+      soul.style.left = `${cx}px`;
+      soul.style.top = `${cy}px`;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // Interactive Breath Timer Widget Logic
+    let timerRunning = false;
+    let timerInterval = null;
+    let phaseIndex = 0;
+    const phases = [
+      { name: 'Inhale Deeply (Nose)', desc: 'Draw breath smoothly into your abdomen for 4 seconds.', duration: 4 },
+      { name: 'Hold the Breath', desc: 'Retain the prana peacefully in stillness for 7 seconds.', duration: 7 },
+      { name: 'Exhale Slowly', desc: 'Release all tension with a gentle sigh through the mouth for 8 seconds.', duration: 8 }
+    ];
+    let timeLeft = phases[0].duration;
+
+    const statusEl = document.getElementById('timer-status');
+    const descEl = document.getElementById('timer-desc');
+    const displayEl = document.getElementById('timer-display');
+    const btnEl = document.getElementById('timer-toggle-btn');
+
+    function toggleBreathTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btnEl.innerText = 'Start Breath Cycle';
+        statusEl.innerText = 'Timer Paused';
+        descEl.innerText = 'Click start whenever you are ready to resume your breathing practice.';
+      } else {
+        timerRunning = true;
+        btnEl.innerText = 'Pause Timer';
+        runPhase();
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          displayEl.innerText = `${timeLeft < 10 ? '0' : ''}${timeLeft}s`;
+          if (timeLeft <= 0) {
+            phaseIndex = (phaseIndex + 1) % phases.length;
+            runPhase();
+          }
+        }, 1000);
+      }
+    }
+
+    function runPhase() {
+      const current = phases[phaseIndex];
+      timeLeft = current.duration;
+      statusEl.innerText = current.name;
+      descEl.innerText = current.desc;
+      displayEl.innerText = `${timeLeft < 10 ? '0' : ''}${timeLeft}s`;
+    }
+  </script>
+</body>
+</html>

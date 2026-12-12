@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE CSE Preparation // ज्ञान TARA</title>
+  <meta name="description" content="GATE Computer Science Engineering preparation hub with all 11 core subjects, syllabus checklists, and formula references." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            ink: '#0F2429',
+            tech: {
+              DEFAULT: '#0D5C63',
+              light: '#E3F2F3',
+              dark: '#07383D'
+            },
+            art: {
+              DEFAULT: '#B81D65',
+              light: '#FCE7F1'
+            },
+            sadhana: {
+              DEFAULT: '#1E6B3B',
+              light: '#E5F4EB'
+            },
+            gold: {
+              DEFAULT: '#E59F28',
+              light: '#FFF5DB'
+            }
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            display: ['Syne', 'Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hindi: ['Noto Sans Devanagari', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --ink: #0F2429;
+      --tech: #0D5C63;
+      --art: #B81D65;
+      --sadhana: #1E6B3B;
+      --gold: #E59F28;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(13, 92, 99, 0.06) 0%, transparent 40%),
+        linear-gradient(to right, rgba(15, 36, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 36, 41, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+    }
+
+    .logo-multiply { mix-blend-mode: multiply; }
+
+    /* Cursor-Following Metallic Mech Robot */
+    #gate-main-area {
+      position: relative;
+      overflow: hidden;
+    }
+    #cursor-robot {
+      position: absolute;
+      width: 145px;
+      height: 155px;
+      pointer-events: none;
+      z-index: 30;
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+    @keyframes thrusterPulse {
+      0%, 100% { transform: scaleY(0.85); opacity: 0.85; }
+      50% { transform: scaleY(1.25); opacity: 1; }
+    }
+    @keyframes visorScan {
+      0%, 100% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+    }
+    @keyframes robotHoverIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .robot-hover-body { animation: robotHoverIdle 2.4s ease-in-out infinite; }
+    .robot-thruster { transform-origin: 70px 124px; animation: thrusterPulse 0.35s ease-in-out infinite; }
+    .robot-visor-glow { animation: visorScan 2.2s ease-in-out infinite; }
+
+    .bento-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(13, 92, 99, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: #0D5C63;
+      box-shadow: 0 20px 35px -12px rgba(13, 92, 99, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-tech selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4">
+    <nav class="max-w-6xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-canvas/85 backdrop-blur-xl border border-ink/12 shadow-lg flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="Gemini_Generated_Image_4xcnuq4xcnuq4xcn.png" alt="ज्ञान TARA" class="w-8 h-8 object-contain logo-multiply group-hover:rotate-12 transition-transform" />
+        <span class="font-hindi font-extrabold text-lg text-art">ज्ञान</span>
+        <span class="font-display font-extrabold text-base text-ink">TARA</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 font-mono text-xs font-bold">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-ink hover:text-white transition">HOME</a>
+        <a href="gate-cse.html" class="px-3.5 py-1.5 rounded-full bg-tech text-white">01. GATE CSE</a>
+        <a href="coding-fullstack.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-tech hover:text-white transition">02. CODING &amp; DEV</a>
+        <a href="drawing-exams.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-art hover:text-white transition">ART STUDIO</a>
+        <a href="asana.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-sadhana hover:text-white transition">YOGA</a>
+      </div>
+
+      <a href="media-community.html" class="px-4 py-2 rounded-full bg-tech text-white font-mono text-xs font-bold shadow-sm">
+        COMMUNITY
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN GATE CONTENT AREA -->
+  <main id="gate-main-area" class="pt-32 pb-24 relative">
+
+    <!-- CURSOR-FOLLOWING MECH ROBOT -->
+    <div id="cursor-robot" style="left: 85%; top: 12%;">
+      <div class="robot-hover-body relative w-full h-full flex flex-col items-center justify-center">
+        <div class="mb-0.5 px-2.5 py-0.5 rounded-full bg-ink/90 text-teal-300 font-mono text-[9px] font-bold shadow-md border border-teal-400/30">
+          GATE AI // ACTIVE
+        </div>
+        <svg viewBox="0 0 140 150" class="w-32 h-32 drop-shadow-[0_14px_20px_rgba(13,92,99,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chromeArmor" x1="30" y1="15" x2="110" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#CBD5E1"/><stop offset="75%" stop-color="#64748B"/><stop offset="100%" stop-color="#1E293B"/>
+            </linearGradient>
+            <linearGradient id="cyberTealPlate" x1="35" y1="45" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#14919B"/><stop offset="55%" stop-color="#0D5C63"/><stop offset="100%" stop-color="#05292D"/>
+            </linearGradient>
+            <radialGradient id="arcReactorGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#38BDF8"/><stop offset="75%" stop-color="#0D5C63"/><stop offset="100%" stop-color="#0F2429" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="plasmaFlame" x1="70" y1="120" x2="70" y2="146" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/><stop offset="55%" stop-color="#0D5C63" stop-opacity="0.7"/><stop offset="100%" stop-color="#0D5C63" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="70" cy="133" rx="14" ry="13" fill="url(#plasmaFlame)" class="robot-thruster"/>
+          <ellipse cx="70" cy="128" rx="7" ry="6" fill="#E0F2FE" class="robot-thruster"/>
+          <line x1="48" y1="12" x2="52" y2="25" stroke="#334155" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="10" r="3" fill="#38BDF8"/>
+          <line x1="92" y1="12" x2="88" y2="25" stroke="#334155" stroke-width="3" stroke-linecap="round"/><circle cx="92" cy="10" r="3" fill="#E59F28"/>
+          <rect x="33" y="30" width="7" height="16" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="100" y="30" width="7" height="16" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M42 26C42 20 50 17 70 17C90 17 98 20 98 26V45C98 51 88 54 70 54C52 54 42 51 42 45V26Z" fill="url(#chromeArmor)" stroke="#0F2429" stroke-width="2"/>
+          <rect x="46" y="28" width="48" height="17" rx="8.5" fill="#091518" stroke="#38BDF8" stroke-width="1.5"/>
+          <g class="robot-visor-glow">
+            <circle cx="58" cy="36.5" r="3.2" fill="#38BDF8"/><circle cx="82" cy="36.5" r="3.2" fill="#38BDF8"/>
+          </g>
+          <rect x="61" y="54" width="18" height="7" rx="2" fill="#1E293B"/>
+          <path d="M36 63C27 64 23 71 25 80L36 78V63Z" fill="url(#chromeArmor)" stroke="#0F2429" stroke-width="1.8"/>
+          <path d="M104 63C113 64 117 71 115 80L104 78V63Z" fill="url(#chromeArmor)" stroke="#0F2429" stroke-width="1.8"/>
+          <path d="M28 79L23 95L29 102" stroke="#334155" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="95" r="3" fill="#38BDF8"/>
+          <path d="M112 79L117 95L111 102" stroke="#334155" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="117" cy="95" r="3" fill="#38BDF8"/>
+          <path d="M38 61H102L96 105C95 111 86 115 70 115C54 115 45 111 44 105L38 61Z" fill="url(#cyberTealPlate)" stroke="#0F2429" stroke-width="2"/>
+          <circle cx="70" cy="88" r="13" fill="url(#arcReactorGlow)"/>
+          <circle cx="70" cy="88" r="7.5" fill="#0F2429" stroke="#38BDF8" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Page Header -->
+      <div class="max-w-3xl mb-12">
+        <span class="px-3 py-1 rounded-full bg-tech-light text-tech font-mono text-xs font-bold uppercase">
+          PILLAR 01 // GATE CSE MASTER ACADEMY
+        </span>
+        <h1 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl text-ink tracking-tight">
+          All 11 GATE Computer Science Subjects
+        </h1>
+        <p class="mt-3 text-base sm:text-lg text-ink/75 leading-relaxed">
+          Comprehensive syllabus mapping, core formulas, PYQ focus areas, and mock test checklists designed by educators and top engineering students.
+        </p>
+      </div>
+
+      <!-- Interactive Subject Matrix Grid -->
+      <div id="gate-full-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Injected dynamically via JS -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-canvas py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+      <p>© 2026 ज्ञान TARA // GATE CSE DIVISION</p>
+      <a href="index.html" class="text-teal-300 hover:underline">← Back to Home Hub</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    // Cursor Follower
+    const section = document.getElementById('gate-main-area');
+    const robot = document.getElementById('cursor-robot');
+    let tx = window.innerWidth * 0.85, ty = 120, cx = tx, cy = ty;
+
+    section.addEventListener('mousemove', (e) => {
+      const rect = section.getBoundingClientRect();
+      tx = e.clientX - rect.left;
+      ty = e.clientY - rect.top;
+    });
+
+    function loop() {
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
+      robot.style.left = `${cx}px`;
+      robot.style.top = `${cy}px`;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // 11 GATE Subjects Data
+    const gateSubjectsData = [
+      { code: 'CS-01', name: 'Database Management Systems (DBMS)', weight: '8–10 Marks', desc: 'ER-Model, Relational Algebra, SQL, Normalization (1NF–BCNF), Transactions, Concurrency & B+ Trees.', topics: ['ER-Model & Relational Algebra', 'SQL Queries & Integrity Constraints', 'Normalization (1NF to BCNF)', 'Transactions & Serializability', 'B/B+ Tree Indexing'] },
+      { code: 'CS-02', name: 'Operating Systems (OS)', weight: '8–10 Marks', desc: 'Process Scheduling, Synchronization, Deadlocks, Paging, Virtual Memory & File Systems.', topics: ['Processes, Threads & CPU Scheduling', 'Critical Section & Semaphores', 'Deadlock Prevention & Avoidance', 'Paging, Segmentation & Virtual Memory', 'File Systems & Disk Scheduling'] },
+      { code: 'CS-03', name: 'Computer Networks (CN)', weight: '8–10 Marks', desc: 'OSI/TCP-IP layers, IPv4 Subnetting, Routing algorithms, TCP congestion control & protocols.', topics: ['OSI & TCP/IP Protocol Stack', 'Framing & Error Control Protocols', 'IPv4 Subnetting, CIDR & Routing (OSPF/BGP)', 'TCP Flow & Congestion Control', 'DNS, HTTP, SMTP & Security'] },
+      { code: 'CS-04', name: 'Programming & Data Structures', weight: '10–12 Marks', desc: 'C pointer arithmetic, recursion, linear and non-linear data structures including trees & graphs.', topics: ['C Pointers, Recursion & Storage Classes', 'Arrays, Stacks, Queues & Linked Lists', 'Binary Trees, BST, AVL & Heaps', 'Graph Representations & Traversals', 'Hashing & Collision Resolution'] },
+      { code: 'CS-05', name: 'Design & Analysis of Algorithms', weight: '8–10 Marks', desc: 'Asymptotic complexity, divide and conquer, greedy algorithms, dynamic programming & NP-completeness.', topics: ['Asymptotic Notation & Recurrences', 'Divide & Conquer (Merge/Quick Sort)', 'Greedy Algorithms (MST, Huffman, Dijkstra)', 'Dynamic Programming (LCS, Knapsack)', 'P, NP & NP-Completeness'] },
+      { code: 'CS-06', name: 'Theory of Computation (TOC)', weight: '7–9 Marks', desc: 'Automata models, regular expressions, context-free grammars, pushdown automata & Turing machines.', topics: ['DFA, NFA & Regular Expressions', 'Pumping Lemma & Closure Properties', 'Context-Free Grammars & PDA', 'Turing Machines & Undecidability', 'Halting Problem'] },
+      { code: 'CS-07', name: 'Compiler Design', weight: '4–6 Marks', desc: 'Lexical analysis, top-down and bottom-up parsing, syntax-directed translation & code optimization.', topics: ['Lexical Analysis & Tokenization', 'LL(1) & LR Parsers', 'Syntax-Directed Translation (SDT)', 'Runtime Environments', 'Intermediate Code & Optimization'] },
+      { code: 'CS-08', name: 'Computer Organization & Architecture', weight: '8–10 Marks', desc: 'Instruction pipelining, addressing modes, ALU design, cache hierarchy & I/O interfacing.', topics: ['Machine Instructions & Addressing Modes', 'ALU & Control Unit Design', 'Instruction Pipelining & Hazards', 'Cache Memory Mapping & Replacement', 'Interrupts & DMA'] },
+      { code: 'CS-09', name: 'Digital Logic', weight: '5–7 Marks', desc: 'Boolean algebra, Karnaugh maps, combinational circuits, sequential flip-flops & counters.', topics: ['Boolean Algebra & K-Map Minimization', 'Combinational Circuits (MUX, Decoders)', 'Sequential Circuits (Flip-Flops, Registers)', 'Counters & FSMs', 'Number Systems & Arithmetic'] },
+      { code: 'CS-10', name: 'Discrete Mathematics', weight: '8–10 Marks', desc: 'Propositional logic, set theory, relations, graph theory, combinatorics & algebraic structures.', topics: ['Propositional & Predicate Logic', 'Sets, Relations & Functions', 'Combinatorics & Recurrence Relations', 'Graph Theory (Coloring, Planarity)', 'Groups & Rings'] },
+      { code: 'CS-11', name: 'Engineering Math & Aptitude', weight: '28 Marks Total', desc: 'Linear algebra, calculus, probability theory, along with quantitative and spatial reasoning.', topics: ['Linear Algebra (Matrices, Eigenvalues)', 'Calculus & Optimization', 'Probability & Random Variables', 'Quantitative Aptitude', 'Logical Reasoning & Spatial Aptitude'] }
+    ];
+
+    const grid = document.getElementById('gate-full-grid');
+    gateSubjectsData.forEach((s) => {
+      const card = document.createElement('div');
+      card.className = 'bento-card p-6 rounded-3xl flex flex-col justify-between';
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-tech">${s.code}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-tech-light text-tech font-mono text-[11px] font-bold">${s.weight}</span>
+          </div>
+          <h3 class="mt-3 font-display font-bold text-xl text-ink">${s.name}</h3>
+          <p class="mt-2 text-xs sm:text-sm text-ink/75 leading-relaxed">${s.desc}</p>
+          <div class="mt-4 pt-3 border-t border-ink/10">
+            <div class="font-mono text-[10px] font-bold text-tech uppercase mb-1.5">Key GATE Modules:</div>
+            <ul class="space-y-1 text-xs text-ink/80">
+              ${s.topics.map(t => `<li>• ${t}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        <div class="mt-6 pt-3 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-tech">
+          <span>Syllabus Verified</span>
+          <span>✓ Ready</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

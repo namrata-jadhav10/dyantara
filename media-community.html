@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Hub &amp; Community // ज्ञान TARA</title>
+  <meta name="description" content="Media hub connecting YouTube videos, Instagram reels, podcast episodes, and community workshop registrations for ज्ञान TARA." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            ink: '#0F2429',
+            tech: { DEFAULT: '#0D5C63', light: '#E3F2F3' },
+            art: { DEFAULT: '#B81D65', light: '#FCE7F1' },
+            sadhana: { DEFAULT: '#1E6B3B', light: '#E5F4EB' },
+            gold: { DEFAULT: '#E59F28', light: '#FFF5DB' }
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            display: ['Syne', 'Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hindi: ['Noto Sans Devanagari', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --ink: #0F2429;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 10%, rgba(229, 159, 40, 0.05) 0%, transparent 40%),
+        linear-gradient(to right, rgba(15, 36, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 36, 41, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+    }
+
+    .logo-multiply { mix-blend-mode: multiply; }
+
+    .bento-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(15, 36, 41, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: #E59F28;
+      box-shadow: 0 20px 35px -12px rgba(229, 159, 40, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-ink">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4">
+    <nav class="max-w-6xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-canvas/85 backdrop-blur-xl border border-ink/12 shadow-lg flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="Gemini_Generated_Image_4xcnuq4xcnuq4xcn.png" alt="ज्ञान TARA" class="w-8 h-8 object-contain logo-multiply group-hover:rotate-12 transition-transform" />
+        <span class="font-hindi font-extrabold text-lg text-art">ज्ञान</span>
+        <span class="font-display font-extrabold text-base text-ink">TARA</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 font-mono text-xs font-bold">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-ink hover:text-white transition">HOME</a>
+        <a href="gate-cse.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-tech hover:text-white transition">TECH</a>
+        <a href="drawing-exams.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-art hover:text-white transition">ART</a>
+        <a href="asana.html" class="px-3.5 py-1.5 rounded-full text-ink/75 hover:bg-sadhana hover:text-white transition">YOGA</a>
+        <a href="media-community.html" class="px-3.5 py-1.5 rounded-full bg-gold text-ink">COMMUNITY</a>
+      </div>
+
+      <a href="media-community.html" class="px-4 py-2 rounded-full bg-ink text-canvas font-mono text-xs font-bold shadow-sm">
+        HUB ACTIVE
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="pt-32 pb-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Page Header -->
+      <div class="max-w-3xl mb-12">
+        <span class="px-3 py-1 rounded-full bg-gold-light text-amber-800 font-mono text-xs font-bold uppercase">
+          CREATOR HUB // MEDIA &amp; COMMUNITY
+        </span>
+        <h1 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl text-ink tracking-tight">
+          YouTube, Podcasts &amp; Community
+        </h1>
+        <p class="mt-3 text-base sm:text-lg text-ink/75 leading-relaxed">
+          Connect with the cross-disciplinary brand combining computer science, fine art, and meditative sadhana. Watch tutorials, listen to episodes, or join upcoming workshops.
+        </p>
+      </div>
+
+      <!-- Grid Sections -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-tech uppercase">// VIDEO SHOWCASE</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">YouTube Tech &amp; Art Vlogs</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Deep-dive video walkthroughs on GATE CSE preparation strategies, coding tutorials, and step-by-step drawing demonstrations.</p>
+            <div class="mt-4 p-4 rounded-2xl bg-tech-light text-tech font-mono text-xs font-bold flex items-center justify-between">
+              <span>Channel: ज्ञान TARA</span>
+              <span>Watch →</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-semibold text-ink/60">Updated Weekly</div>
+        </div>
+
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-art uppercase">// REELS &amp; SHORTS</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">Instagram Visual Reels</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Quick 60-second algorithmic problem breakdowns, mandala time-lapses, and morning Pranayama breathing routines.</p>
+            <div class="mt-4 p-4 rounded-2xl bg-art-light text-art font-mono text-xs font-bold flex items-center justify-between">
+              <span>Handle: @GyanTara</span>
+              <span>Explore →</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-semibold text-ink/60">Daily Shorts</div>
+        </div>
+
+        <div class="bento-card p-7 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-sadhana uppercase">// AUDIO PODCASTS</span>
+            <h3 class="mt-2 font-display font-bold text-2xl text-ink">Student Mindset Podcast</h3>
+            <p class="mt-2 text-sm text-ink/75 leading-relaxed">Discussions on balancing academic rigor in engineering with creative expression and mindful mental wellness.</p>
+            <div class="mt-4 p-4 rounded-2xl bg-sadhana-light text-sadhana font-mono text-xs font-bold flex items-center justify-between">
+              <span>Listen on Spotify</span>
+              <span>Stream →</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-ink/10 font-mono text-xs font-semibold text-ink/60">Season 01 Live</div>
+        </div>
+
+      </div>
+
+      <!-- Workshop Inquiry Section -->
+      <div class="bento-card p-8 sm:p-12 rounded-3xl max-w-4xl mx-auto">
+        <span class="font-mono text-xs font-bold text-gold uppercase">// WORKSHOPS &amp; INQUIRIES</span>
+        <h2 class="mt-2 font-display font-bold text-3xl text-ink">Connect With Us</h2>
+        <p class="mt-2 text-sm text-ink/75">Have questions about GATE notes, art tutorials, or collaboration? Drop us a message below.</p>
+        
+        <form class="mt-8 grid sm:grid-cols-2 gap-6" onsubmit="event.preventDefault(); alert('Thank you! Your message has been received.');">
+          <div>
+            <label class="block font-mono text-xs font-bold text-ink mb-2">YOUR NAME</label>
+            <input type="text" required class="w-full px-4 py-3 rounded-2xl bg-canvas border border-ink/15 focus:border-tech focus:outline-none font-sans text-sm" placeholder="Enter your full name" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs font-bold text-ink mb-2">EMAIL ADDRESS</label>
+            <input type="email" required class="w-full px-4 py-3 rounded-2xl bg-canvas border border-ink/15 focus:border-tech focus:outline-none font-sans text-sm" placeholder="name@example.com" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-mono text-xs font-bold text-ink mb-2">MESSAGE / INQUIRY</label>
+            <textarea rows="4" required class="w-full px-4 py-3 rounded-2xl bg-canvas border border-ink/15 focus:border-tech focus:outline-none font-sans text-sm" placeholder="Write your message here..."></textarea>
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="px-8 py-3.5 rounded-full bg-ink text-canvas font-mono text-xs font-bold hover:bg-tech transition shadow-lg">
+              Send Message →
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-canvas py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+      <p>© 2026 ज्ञान TARA // ALL RIGHTS RESERVED</p>
+      <a href="index.html" class="text-amber-300 hover:underline">← Back to Home Hub</a>
+    </div>
+  </footer>
+
+</body>
+</html>
